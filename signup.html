@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dee Biz Opps – Sign Up</title>
+<style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0A1B30;color:#fff}
+  header{background:#0E5BAF;padding:20px;text-align:center}
+  header h1{margin:0;font-size:1.8rem}
+  header p{margin:5px 0 0;font-size:0.9rem;color:#cde4ff}
+  main{max-width:500px;margin:30px auto;padding:20px;background:#122645;border-radius:10px}
+  label{display:block;margin-top:15px;font-weight:bold}
+  input,select,textarea{width:100%;padding:10px;margin-top:5px;border:none;border-radius:6px;background:#1d355c;color:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid #35B8FF}
+  button{margin-top:20px;width:100%;padding:12px;background:#35B8FF;color:#fff;border:none;border-radius:6px;font-size:1rem;font-weight:bold;cursor:pointer}
+  button:hover{background:#1fa5f0}
+  footer{text-align:center;font-size:0.8rem;color:#bbb;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Dee Biz Opps</h1>
+  <p>Business Registration • Company Registration • Annual Returns</p>
+</header>
+
+<main>
+  <form id="signupForm">
+    <label for="name">Full Name</label>
+    <input id="name" name="name" required placeholder="Jane Doe">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+    <label for="service">Select Service</label>
+    <select id="service" name="service" required>
+      <option value="">Choose…</option>
+      <option>Business Registration — $8,000</option>
+      <option>Company Registration — $60,000</option>
+      <option>File Annual Returns — $6,000</option>
+    </select>
+
+    <label for="notes">Notes (Optional)</label>
+    <textarea id="notes" name="notes" rows="3" placeholder="Anything we should know…"></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+</main>
+
+<footer>
+  &copy; 2025 Dee Biz Opps
+</footer>
+
+<script>
+  document.getElementById('signupForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(this).entries());
+    alert("Form submitted!\n\n" + JSON.stringify(data, null, 2));
+    // Later: replace alert() with real backend or form service integration
+  });
+</script>
+
+</body>
+</html>
